@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Navya — A Birthday Letter ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg,
+                    #ffd1dc 0%,
+                    #e6e6fa 25%,
+                    #ffefd5 50%,
+                    #e6e6fa 75%,
+                    #ffd1dc 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Enhanced Sparkle Effect */
+        .magic-sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: white;
+            animation: twinkle var(--duration, 4s) ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+
+        /* Generate 50 sparkles with different positions and animations */
+        .magic-sparkles::before,
+        .magic-sparkles::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: sparkleLayer 8s linear infinite;
+            opacity: 0.5;
+        }
+
+        .magic-sparkles::after {
+            animation-delay: -4s;
+            transform: rotate(45deg);
+        }
+
+        @keyframes sparkleLayer {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50px);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 105, 180, 0.6);
+            animation: floatHeart var(--float-duration, 6s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translate(0, 100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(var(--translate-x, 0), -100vh) rotate(360deg);
+            }
+        }
+
+        /* Welcome Section */
+        .welcome {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .welcome h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInScale 2s ease;
+        }
+
+        .welcome p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1.5rem auto;
+            line-height: 1.6;
+            animation: fadeIn 2s ease 0.5s both;
+        }
+
+        /* Enhanced Memory Cards */
+        .memory-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            z-index: 3;
+            position: relative;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .memory-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .memory-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-card:hover .memory-img {
+            transform: scale(1.05);
+        }
+
+        .memory-date {
+            font-family: 'Dancing Script', cursive;
+            color: #ff69b4;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .memory-caption {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #666;
+        }
+
+        /* Final Message Section */
+        .final-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            margin-top: 3rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .final-message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 2rem;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .final-message p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .goodbye-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #ff69b4, #da70d6);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .goodbye-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Generate Hearts */
+        .js-generate-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff69b4, #da70d6);
+            border-radius: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .welcome h1 {
+                font-size: 3rem;
+            }
+
+            .memory-container {
+                grid-template-columns: 1fr;
+            }
+
+            .final-message h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+
+
+/* Shared soundtrack control */
+.navya-music{position:fixed;top:16px;right:16px;z-index:10000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);font-family:Arial,sans-serif}
+.navya-music button{border:1px solid rgba(255,105,180,.45);border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.9);color:#9b3470;font-size:13px;font-weight:700;box-shadow:0 4px 18px rgba(120,40,90,.12);cursor:pointer;white-space:nowrap}
+.navya-music button:hover{transform:translateY(-2px);background:#fff}
+.navya-music span{font-size:11px;color:#80556f;background:rgba(255,255,255,.75);padding:7px 10px;border-radius:20px}
+@media(max-width:600px){.navya-music{top:10px;right:10px}.navya-music span{display:none}.navya-music button{padding:9px 12px;font-size:12px}}
+
+        /* Personal letter for Navya */
+        .navya-letter{max-width:920px;margin:3.5rem auto 5rem;padding:clamp(1.5rem,5vw,4rem);position:relative;z-index:3;background:rgba(255,255,255,.76);border:1px solid rgba(255,105,180,.28);border-radius:24px;box-shadow:0 18px 55px rgba(120,65,110,.13);backdrop-filter:blur(12px);animation:letterReveal 1.4s ease both}
+        .letter-kicker{text-align:center;text-transform:uppercase;letter-spacing:.2em;font:600 .7rem 'Quicksand',sans-serif;color:#a45a87;margin-bottom:1rem}
+        .navya-letter h2{text-align:center;font:700 clamp(2.4rem,6vw,4rem) 'Dancing Script',cursive;color:#e45b9e;margin-bottom:2rem}
+        .navya-letter h2 span{font-size:.65em}
+        .letter-body p{max-width:760px;margin:0 auto 1.25rem;font:400 clamp(1rem,1.7vw,1.12rem)/1.95 'Quicksand',sans-serif;color:#594b58;text-align:left}
+        .letter-body strong{color:#a83c78;font-weight:700}
+        .letter-signoff{max-width:760px;margin:2rem auto 0;text-align:right;color:#8d4773;font:500 1rem/1.9 'Quicksand',sans-serif}
+        .letter-signoff em{font:700 2rem 'Dancing Script',cursive;color:#e45b9e}
+        @keyframes letterReveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+        @media(max-width:768px){.navya-letter{margin:2rem 1rem 3rem;padding:1.5rem}.letter-body p{text-align:left;line-height:1.85}.letter-signoff{text-align:center}}
+
+    </style>
+</head>
+
+<body>
+    <div class="magic-sparkles"></div>
+    <div class="floating-hearts">
+        <!-- Hearts will be generated via CSS -->
+        <div class="heart" style="--float-duration: 6s; --delay: 0s; --translate-x: 20px;">💝</div>
+        <div class="heart" style="--float-duration: 8s; --delay: 1s; --translate-x: -30px;">💖</div>
+        <div class="heart" style="--float-duration: 7s; --delay: 2s; --translate-x: 40px;">💗</div>
+        <div class="heart" style="--float-duration: 9s; --delay: 3s; --translate-x: -20px;">💓</div>
+        <div class="heart" style="--float-duration: 5s; --delay: 4s; --translate-x: 30px;">💕</div>
+    </div>
+
+    <section class="welcome">
+        <h1>Our Little Universe, Navya ✨</h1>
+        <p>A few memories, a lot of smiles, and a letter I wanted you to have. ❤️</p>
+    </section>
+
+    <div class="memory-container">
+        <div class="memory-card">
+            <img src="./d1.jpg" alt="First Date" class="memory-img">
+            <div class="memory-date">Your Lovely Smile</div>
+            <div class="memory-caption">You have a way of making even ordinary moments feel special.❤️</div>
+        </div>
+        <div class="memory-card">
+            <img src="./d2.jpg" alt="Beach Day" class="memory-img">
+            <div class="memory-date">Random GC, Real Connection</div>
+            <div class="memory-caption">From random conversations to memories I genuinely cherish.😊💕</div>
+        </div>
+        <div class="memory-card">
+            <img src="./d3.jpg" alt="Movie Night" class="memory-img">
+            <div class="memory-date">Your Creative Spark</div>
+            <div class="memory-caption">Keep creating those amazing edits and being your lovely self.🌸💖</div>
+        </div>
+
+    </div>
+
+
+    <section class="navya-letter" id="birthday-letter">
+        <div class="letter-kicker">A little something, written just for you</div>
+        <h2>To Navya, <span>❤️</span></h2>
+        <div class="letter-body">
+            <p>Who would've thought that a random encounter in a GC would turn into something this special? It's funny how life introduces us to people without any warning, without any plans, and somehow, some of them end up becoming an important part of our lives.</p>
+            <p>And well, you're one of those people, Navya.</p>
+            <p>From being complete strangers to becoming this close, we've come a long way. We've had our fair share of funny moments, silly conversations, random laughs, and even those little sad moments. And honestly, when I look back at all of it, I realise how beautiful these little memories have become. Some conversations are meant to be forgotten, but some people make even the most ordinary conversations worth remembering. You're definitely one of those people.</p>
+            <p>There's so much about you that I genuinely adore. The way you care, the way you support, the way you understand things, and the way you manage to make people feel valued. You're a genuinely beautiful person, not just because of how you present yourself, but because of the kind of heart you carry.</p>
+            <p>And your edits? Aaye haaye! No appreciation is ever going to be enough for those. And that cute little way of yours to talk, I don't think you realise how effortlessly adorable it is. Some things are just impossible not to love, and that's one of them.</p>
+            <p>I'm genuinely grateful that we crossed paths. I may not say it every time, but I appreciate your presence more than you probably know. I hope you never lose that softness in your heart, that caring nature, that beautiful way of expressing yourself, and that little spark that makes you, <em>you</em>.</p>
+            <p>And yes, before I forget, YOUR GIFT IS STILL PENDING. 😭 I KNOW, I KNOW. Don't start judging me already. I'll deliver it soon, and I promise I'll try to compensate for the delay with a little penalty too. But please, don't calculate the interest rate just yet. JK JK. 😭</p>
+            <p>On a more serious note, I wish you a life filled with happiness that doesn't need a reason, people who love you without conditions, opportunities that take you closer to your dreams, and moments that remind you how wonderful life can be.</p>
+            <p>I hope you get everything your heart quietly wishes for. I hope you never have to question your worth, never settle for less than the respect you deserve, and never feel that you have to change your beautiful self to be accepted by anyone.</p>
+            <p>And whenever life gets a little difficult, I hope you remember that even the darkest chapters are just chapters, not the whole story.</p>
+            <p>Thank you for being the person you are. Thank you for all the laughs, the conversations, the memories, and for making a random GC encounter turn into a friendship I genuinely cherish.</p>
+            <p>Some people enter our lives by coincidence, but their presence becomes a memory we consciously choose to keep.</p>
+            <p><strong>I'm really glad that life made our paths cross, Navya.</strong></p>
+            <p>Stay happy, stay kind, keep creating those amazing edits, keep talking in that adorable way of yours, and most importantly, keep being yourself.</p>
+            <p>You deserve all the beautiful things this world has to offer.</p>
+        </div>
+        <div class="letter-signoff">With lots of appreciation, warmth, and a little pending gift liability,<br><em>Yours truly.</em> ❤️</div>
+    </section>
+
+    <div class="navya-music" aria-live="polite">
+        <audio id="navya-song" src="song.mp3" preload="auto" loop></audio>
+        <button id="navya-music-toggle" type="button">♫ Play our song</button>
+        <span id="navya-music-status">A little soundtrack for your day</span>
+    </div>
+    <script src="music.js"></script>
+</body>
+
+</html>
